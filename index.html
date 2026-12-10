@@ -41,7 +41,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <!-- Lucide Icons, Chart.js, SheetJS -->
@@ -54,17 +54,16 @@
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
         }
-        /* 스크롤바 커스텀 */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.35); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.6); }
 
         @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
+            from { transform: translateY(16px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
-        .animate-slide-up { animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-slide-up { animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     </style>
 </head>
 <body class="bg-toss-bg dark:bg-toss-darkBg text-gray-900 dark:text-gray-100 font-sans antialiased min-h-screen flex flex-col md:flex-row selection:bg-toss-blue selection:text-white">
@@ -84,23 +83,23 @@
 
         <!-- 네비게이션 -->
         <nav class="flex-1 px-4 space-y-1.5 overflow-y-auto">
-            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
                 <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                 <span>대시보드</span>
             </button>
-            <button onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            <button type="button" onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
                 <i data-lucide="list-ordered" class="w-5 h-5"></i>
                 <span>거래 내역</span>
             </button>
-            <button onclick="switchTab('cards')" data-tab="cards" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            <button type="button" onclick="switchTab('cards')" data-tab="cards" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
                 <i data-lucide="credit-card" class="w-5 h-5"></i>
                 <span>카드 · 정산 관리</span>
             </button>
-            <button onclick="switchTab('upload')" data-tab="upload" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            <button type="button" onclick="switchTab('upload')" data-tab="upload" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
                 <i data-lucide="sparkles" class="w-5 h-5"></i>
                 <span>스마트 업로드</span>
             </button>
-            <button onclick="switchTab('stats')" data-tab="stats" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            <button type="button" onclick="switchTab('stats')" data-tab="stats" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
                 <i data-lucide="pie-chart" class="w-5 h-5"></i>
                 <span>지출 통계</span>
             </button>
@@ -108,13 +107,13 @@
 
         <!-- 하단 동기화 상태 & 유틸리티 -->
         <div class="p-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
-            <button onclick="openTransactionModal()" class="w-full py-3 px-4 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+            <button type="button" onclick="openTransactionModal()" class="w-full py-3 px-4 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span>내역 추가하기</span>
             </button>
 
             <!-- 동기화 상태 배지 -->
-            <button onclick="openSyncModal()" class="w-full text-left bg-gray-50 dark:bg-gray-800/70 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-2xl p-3.5 transition-colors border border-transparent hover:border-blue-200 dark:hover:border-blue-800">
+            <button type="button" onclick="openSyncModal()" class="w-full text-left bg-gray-50 dark:bg-gray-800/70 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-2xl p-3.5 transition-colors border border-transparent hover:border-blue-200 dark:hover:border-blue-800">
                 <div class="flex items-center justify-between mb-1">
                     <div class="flex items-center gap-2">
                         <span id="sync-dot-desktop" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
@@ -129,11 +128,11 @@
             </button>
 
             <div class="flex items-center gap-2">
-                <button onclick="openExportModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-1.5 transition-colors">
+                <button type="button" onclick="openExportModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-1.5 transition-colors">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i>
                     <span>CSV</span>
                 </button>
-                <button onclick="toggleDarkMode()" class="flex-1 py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-1.5 transition-colors">
+                <button type="button" onclick="toggleDarkMode()" class="flex-1 py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-1.5 transition-colors">
                     <i data-lucide="moon" class="w-3.5 h-3.5 dark:hidden"></i>
                     <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block"></i>
                     <span class="dark:hidden">다크모드</span>
@@ -152,14 +151,14 @@
             <span class="font-extrabold text-base tracking-tight text-gray-900 dark:text-white">변준수 가계부</span>
         </div>
         <div class="flex items-center gap-1.5">
-            <button onclick="openSyncModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 active:scale-95 transition-transform">
+            <button type="button" onclick="openSyncModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 active:scale-95 transition-transform">
                 <span id="sync-dot-mobile" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span id="sync-text-mobile" class="text-[11px] font-bold text-gray-700 dark:text-gray-200">연결 중</span>
             </button>
-            <button onclick="openExportModal()" class="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200" title="CSV 내보내기">
+            <button type="button" onclick="openExportModal()" class="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200" title="CSV 내보내기">
                 <i data-lucide="download" class="w-4 h-4"></i>
             </button>
-            <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200" title="테마 전환">
+            <button type="button" onclick="toggleDarkMode()" class="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200" title="테마 전환">
                 <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
                 <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
             </button>
@@ -170,16 +169,16 @@
     <main class="flex-1 md:ml-64 lg:ml-72 pb-24 md:pb-10 min-h-screen">
         <div class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
 
-            <!-- 상단 월 선택기 (대시보드, 내역, 통계에서 표시) -->
+            <!-- 상단 월 선택기 -->
             <div id="month-selector-bar" class="flex items-center justify-between bg-white dark:bg-toss-darkCard rounded-2xl px-4 py-3 shadow-xs border border-gray-100 dark:border-gray-800">
-                <button onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors">
+                <button type="button" onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors">
                     <i data-lucide="chevron-left" class="w-5 h-5"></i>
                 </button>
                 <div class="flex items-center gap-2">
                     <h2 id="current-month-label" class="text-base sm:text-lg font-extrabold text-gray-900 dark:text-white tracking-tight">2026년 12월</h2>
-                    <button onclick="goToTodayMonth()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-toss-blue hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">이번 달</button>
+                    <button type="button" onclick="goToTodayMonth()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-toss-blue hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">이번 달</button>
                 </div>
-                <button onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors">
+                <button type="button" onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors">
                     <i data-lucide="chevron-right" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -221,14 +220,13 @@
 
                 <!-- 월 목표 예산 & 다가오는 카드 결제 예정 -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <!-- 월 목표 예산 카드 -->
                     <div class="bg-white dark:bg-toss-darkCard rounded-3xl p-6 shadow-xs border border-gray-100 dark:border-gray-800 flex flex-col justify-between space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
                                 <h3 class="text-base font-extrabold text-gray-900 dark:text-white">월 목표 예산</h3>
                                 <p id="dash-budget-status" class="text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5">목표 예산을 설정해 지출을 관리하세요</p>
                             </div>
-                            <button onclick="openBudgetModal()" class="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200 transition-colors">
+                            <button type="button" onclick="openBudgetModal()" class="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200 transition-colors">
                                 예산 설정
                             </button>
                         </div>
@@ -243,18 +241,15 @@
                         </div>
                     </div>
 
-                    <!-- 다가오는 카드 결제 예정 요약 -->
                     <div class="bg-white dark:bg-toss-darkCard rounded-3xl p-6 shadow-xs border border-gray-100 dark:border-gray-800 flex flex-col justify-between space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
                                 <h3 class="text-base font-extrabold text-gray-900 dark:text-white">다가오는 카드 결제 예정</h3>
                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">등록된 신용카드의 이번 결제일 청구 합계</p>
                             </div>
-                            <button onclick="switchTab('cards')" class="text-xs font-bold text-toss-blue hover:underline">전체 보기 ›</button>
+                            <button type="button" onclick="switchTab('cards')" class="text-xs font-bold text-toss-blue hover:underline">전체 보기 ›</button>
                         </div>
-                        <div id="dash-upcoming-cards" class="space-y-2.5">
-                            <!-- 동적 렌더링 -->
-                        </div>
+                        <div id="dash-upcoming-cards" class="space-y-2.5"></div>
                     </div>
                 </div>
 
@@ -262,11 +257,9 @@
                 <div class="bg-white dark:bg-toss-darkCard rounded-3xl p-6 shadow-xs border border-gray-100 dark:border-gray-800">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-base font-extrabold text-gray-900 dark:text-white">최근 거래 내역</h3>
-                        <button onclick="switchTab('transactions')" class="text-xs font-bold text-toss-blue hover:underline">더 보기 ›</button>
+                        <button type="button" onclick="switchTab('transactions')" class="text-xs font-bold text-toss-blue hover:underline">더 보기 ›</button>
                     </div>
-                    <div id="dash-recent-list" class="divide-y divide-gray-100 dark:divide-gray-800">
-                        <!-- 동적 렌더링 -->
-                    </div>
+                    <div id="dash-recent-list" class="divide-y divide-gray-100 dark:divide-gray-800"></div>
                 </div>
             </section>
 
@@ -279,11 +272,11 @@
                             <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                             <input type="text" id="filter-search" oninput="renderTransactions()" placeholder="가맹점명, 메모, 카테고리 검색..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-gray-50 dark:bg-gray-800/80 border border-gray-200/70 dark:border-gray-700 text-sm outline-none focus:ring-2 focus:ring-toss-blue">
                         </div>
-                        <button onclick="scanExistingDuplicates()" class="px-3 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-900/20 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-colors" title="중복 내역 검사 및 삭제">
+                        <button type="button" onclick="scanExistingDuplicates()" class="px-3 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-900/20 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-colors" title="중복 내역 검사 및 삭제">
                             <i data-lucide="copy-check" class="w-4 h-4"></i>
                             <span class="hidden sm:inline">중복 검사</span>
                         </button>
-                        <button id="btn-toggle-select-mode" onclick="toggleSelectMode()" class="px-3 py-2.5 rounded-2xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-colors">
+                        <button type="button" id="btn-toggle-select-mode" onclick="toggleSelectMode()" class="px-3 py-2.5 rounded-2xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-colors">
                             <i data-lucide="check-square" class="w-4 h-4"></i>
                             <span>선택 삭제</span>
                         </button>
@@ -304,26 +297,24 @@
                 </div>
 
                 <!-- 다중 선택 삭제 액션 바 -->
-                <div id="bulk-delete-bar" class="hidden bg-blue-50 dark:bg-blue-900/25 border border-blue-200 dark:border-blue-800/60 rounded-2xl px-4 py-3 flex items-center justify-between gap-2 animate-slide-up">
+                <div id="bulk-delete-bar" class="hidden sticky top-16 md:top-4 z-20 bg-blue-50/95 dark:bg-blue-950/90 backdrop-blur-md border border-blue-200 dark:border-blue-800/60 rounded-2xl px-4 py-3 flex items-center justify-between gap-2 shadow-sm animate-slide-up">
                     <div class="flex items-center gap-2.5">
-                        <button onclick="toggleSelectAllVisible()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50">
+                        <button type="button" onclick="toggleSelectAllVisible()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50">
                             전체 선택 / 해제
                         </button>
                         <span id="bulk-selected-count" class="text-xs font-extrabold text-toss-blue">0건 선택됨</span>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="toggleSelectMode(false)" class="px-3 py-1.5 rounded-xl bg-white dark:bg-gray-800 text-xs font-bold text-gray-500">취소</button>
-                        <button onclick="requestBulkDeleteSelected()" class="px-3.5 py-1.5 rounded-xl bg-toss-red hover:bg-rose-600 text-white text-xs font-bold shadow-xs flex items-center gap-1">
+                        <button type="button" onclick="toggleSelectMode(false)" class="px-3 py-1.5 rounded-xl bg-white dark:bg-gray-800 text-xs font-bold text-gray-500">취소</button>
+                        <button type="button" onclick="requestBulkDeleteSelected()" class="px-3.5 py-1.5 rounded-xl bg-toss-red hover:bg-rose-600 text-white text-xs font-bold shadow-xs flex items-center gap-1">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            <span>선택 삭제</span>
+                            <span>선택 영구 삭제</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- 일자별 그룹화된 거래 리스트 -->
-                <div id="tx-grouped-list" class="space-y-4">
-                    <!-- 동적 렌더링 -->
-                </div>
+                <div id="tx-grouped-list" class="space-y-4"></div>
             </section>
 
             <!-- ==================== TAB 3: 카드 · 정산 관리 ==================== -->
@@ -333,7 +324,7 @@
                         <h2 class="text-lg font-extrabold text-gray-900 dark:text-white">신용카드 정산 · 결제 대금</h2>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">결제일과 이용기간을 설정하면 이번 달 청구 금액과 다음 달 누적 금액이 자동 계산됩니다.</p>
                     </div>
-                    <button onclick="openCardModal()" class="px-4 py-2.5 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
+                    <button type="button" onclick="openCardModal()" class="px-4 py-2.5 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span>신용카드 등록</span>
                     </button>
@@ -354,12 +345,10 @@
                 </div>
 
                 <!-- 등록된 카드 리스트 -->
-                <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- 동적 렌더링 -->
-                </div>
+                <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </section>
 
-            <!-- ==================== TAB 4: 스마트 업로드 (엑셀/CSV + AI 스크린샷) ==================== -->
+            <!-- ==================== TAB 4: 스마트 업로드 ==================== -->
             <section id="tab-upload" class="tab-section hidden space-y-6">
                 <div class="bg-white dark:bg-toss-darkCard rounded-3xl p-5 sm:p-6 shadow-xs border border-gray-100 dark:border-gray-800 space-y-5">
                     <div>
@@ -367,24 +356,22 @@
                             <i data-lucide="sparkles" class="w-5 h-5 text-toss-blue"></i>
                             <span>스마트 자동 업로드</span>
                         </h2>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">카드사 엑셀 명세서나 앱 스크린샷·영수증을 올리면 자동으로 분석하고 중복을 걸러냅니다.</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">카드사 엑셀 명세서나 앱 스크린샷·영수증을 올리면 이용일자·가맹점·금액을 자동 분석하고 중복을 걸러냅니다.</p>
                     </div>
 
-                    <!-- 서브 탭 전환 & 기본 적용 결제수단 선택 -->
+                    <!-- 서브 탭 & 결제수단 -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="inline-flex p-1 rounded-2xl bg-gray-100 dark:bg-gray-800">
-                            <button onclick="switchUploadSubTab('excel')" id="subtab-btn-excel" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-gray-700 text-toss-blue shadow-xs">
+                            <button type="button" onclick="switchUploadSubTab('excel')" id="subtab-btn-excel" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-gray-700 text-toss-blue shadow-xs">
                                 엑셀 / CSV 명세서
                             </button>
-                            <button onclick="switchUploadSubTab('ai')" id="subtab-btn-ai" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-500 dark:text-gray-400">
+                            <button type="button" onclick="switchUploadSubTab('ai')" id="subtab-btn-ai" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-500 dark:text-gray-400">
                                 스크린샷 / 영수증 AI
                             </button>
                         </div>
                         <div class="flex items-center gap-2">
                             <label class="text-xs font-bold text-gray-500 dark:text-gray-400 whitespace-nowrap">적용 결제수단:</label>
-                            <select id="upload-default-payment" class="px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-bold outline-none focus:ring-2 focus:ring-toss-blue">
-                                <!-- 동적 채움 -->
-                            </select>
+                            <select id="upload-default-payment" class="px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-bold outline-none focus:ring-2 focus:ring-toss-blue"></select>
                         </div>
                     </div>
 
@@ -395,7 +382,7 @@
                             <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
                         </div>
                         <p class="text-sm font-extrabold text-gray-900 dark:text-white">카드사 엑셀(.xlsx, .xls) 또는 CSV 파일 선택</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">상단 요약 줄이 있는 한국 카드사 명세서 헤더(이용일, 가맹점, 금액)를 자동 탐지합니다.</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">삼성·신한·KB·현대·롯데·하나·우리·농협 등 한국 카드사 명세서의 이용일자를 정확히 인식합니다.</p>
                     </div>
 
                     <!-- AI 스크린샷/영수증 업로드 존 -->
@@ -423,10 +410,10 @@
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">기존 내역과 날짜·금액·가맹점이 일치하면 <span class="text-amber-600 font-bold">중복 의심</span>으로 표시됩니다.</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="clearParsedItems()" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+                            <button type="button" onclick="clearParsedItems()" class="px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
                                 취소
                             </button>
-                            <button onclick="saveBulkParsedItems()" class="px-4 py-2 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
+                            <button type="button" onclick="saveBulkParsedItems()" class="px-4 py-2 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
                                 <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                                 <span>선택 항목 일괄 등록</span>
                             </button>
@@ -440,7 +427,7 @@
                                     <th class="py-2.5 px-2 w-10">
                                         <input type="checkbox" id="parsed-check-all" onchange="toggleAllParsed(this.checked)" class="rounded accent-toss-blue w-4 h-4">
                                     </th>
-                                    <th class="py-2.5 px-2 w-32">날짜</th>
+                                    <th class="py-2.5 px-2 w-32">이용일자</th>
                                     <th class="py-2.5 px-2">가맹점 / 내용</th>
                                     <th class="py-2.5 px-2 w-28">카테고리</th>
                                     <th class="py-2.5 px-2 w-32">결제수단</th>
@@ -448,18 +435,15 @@
                                     <th class="py-2.5 px-2 w-20 text-center">상태</th>
                                 </tr>
                             </thead>
-                            <tbody id="parsed-table-body" class="divide-y divide-gray-100 dark:divide-gray-800 text-xs">
-                                <!-- 동적 렌더링 -->
-                            </tbody>
+                            <tbody id="parsed-table-body" class="divide-y divide-gray-100 dark:divide-gray-800 text-xs"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- ==================== TAB 5: 통계 ==================== -->
+            <!-- ==================== TAB 5: 지출 통계 ==================== -->
             <section id="tab-stats" class="tab-section hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- 카테고리별 도넛 차트 -->
                     <div class="bg-white dark:bg-toss-darkCard rounded-3xl p-6 shadow-xs border border-gray-100 dark:border-gray-800">
                         <h3 class="text-base font-extrabold text-gray-900 dark:text-white mb-4">카테고리별 지출 비율</h3>
                         <div class="relative h-64 flex items-center justify-center">
@@ -467,7 +451,6 @@
                         </div>
                     </div>
 
-                    <!-- 최근 6개월 추이 막대 차트 -->
                     <div class="bg-white dark:bg-toss-darkCard rounded-3xl p-6 shadow-xs border border-gray-100 dark:border-gray-800">
                         <h3 class="text-base font-extrabold text-gray-900 dark:text-white mb-4">최근 6개월 수입 · 지출 추이</h3>
                         <div class="relative h-64">
@@ -476,12 +459,13 @@
                     </div>
                 </div>
 
-                <!-- 카테고리별 지출 순위 리스트 -->
+                <!-- 카테고리별 지출 순위 (클릭 시 상세 내역 토글) -->
                 <div class="bg-white dark:bg-toss-darkCard rounded-3xl p-6 shadow-xs border border-gray-100 dark:border-gray-800">
-                    <h3 class="text-base font-extrabold text-gray-900 dark:text-white mb-4">카테고리별 지출 순위</h3>
-                    <div id="stats-ranking-list" class="space-y-3">
-                        <!-- 동적 렌더링 -->
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-extrabold text-gray-900 dark:text-white">카테고리별 지출 순위</h3>
+                        <span class="text-[11px] font-semibold text-gray-400">항목을 클릭하면 상세 내역이 펼쳐집니다</span>
                     </div>
+                    <div id="stats-ranking-list" class="space-y-3"></div>
                 </div>
             </section>
 
@@ -489,28 +473,28 @@
     </main>
 
     <!-- ==================== 모바일 하단 탭 바 & 플로팅 추가 버튼 ==================== -->
-    <button onclick="openTransactionModal()" class="md:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-toss-blue hover:bg-toss-blueHover text-white shadow-lg shadow-blue-500/35 flex items-center justify-center active:scale-90 transition-transform" aria-label="내역 추가">
+    <button type="button" onclick="openTransactionModal()" class="md:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-toss-blue hover:bg-toss-blueHover text-white shadow-lg shadow-blue-500/35 flex items-center justify-center active:scale-90 transition-transform" aria-label="내역 추가">
         <i data-lucide="plus" class="w-7 h-7"></i>
     </button>
 
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-toss-darkCard/95 backdrop-blur-md border-t border-gray-200/80 dark:border-gray-800 px-2 py-1.5 flex items-center justify-around">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
+        <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
             <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
             <span>홈</span>
         </button>
-        <button onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
+        <button type="button" onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
             <i data-lucide="list-ordered" class="w-5 h-5"></i>
             <span>내역</span>
         </button>
-        <button onclick="switchTab('cards')" data-tab="cards" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
+        <button type="button" onclick="switchTab('cards')" data-tab="cards" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
             <i data-lucide="credit-card" class="w-5 h-5"></i>
             <span>카드</span>
         </button>
-        <button onclick="switchTab('upload')" data-tab="upload" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
+        <button type="button" onclick="switchTab('upload')" data-tab="upload" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
             <i data-lucide="sparkles" class="w-5 h-5"></i>
             <span>업로드</span>
         </button>
-        <button onclick="switchTab('stats')" data-tab="stats" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
+        <button type="button" onclick="switchTab('stats')" data-tab="stats" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[10px] font-bold">
             <i data-lucide="pie-chart" class="w-5 h-5"></i>
             <span>통계</span>
         </button>
@@ -521,12 +505,11 @@
         <div class="bg-white dark:bg-toss-darkCard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto space-y-4">
             <div class="flex items-center justify-between">
                 <h3 id="tx-modal-title" class="text-lg font-extrabold text-gray-900 dark:text-white">내역 추가</h3>
-                <button onclick="closeTransactionModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
+                <button type="button" onclick="closeTransactionModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- 유형 선택 -->
             <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-gray-100 dark:bg-gray-800">
                 <button type="button" id="btn-type-expense" onclick="setFormType('expense')" class="py-2.5 rounded-xl text-xs font-extrabold transition-all">지출</button>
                 <button type="button" id="btn-type-income" onclick="setFormType('income')" class="py-2.5 rounded-xl text-xs font-extrabold transition-all">수입</button>
@@ -558,10 +541,10 @@
             </div>
 
             <div class="flex gap-2 pt-2">
-                <button id="btn-tx-delete" onclick="requestDeleteFromModal()" class="hidden px-4 py-3 rounded-2xl bg-rose-50 dark:bg-rose-900/20 text-toss-red text-sm font-bold hover:bg-rose-100">
+                <button type="button" id="btn-tx-delete" onclick="requestDeleteFromModal()" class="hidden px-4 py-3 rounded-2xl bg-rose-50 dark:bg-rose-900/20 text-toss-red text-sm font-bold hover:bg-rose-100">
                     삭제
                 </button>
-                <button onclick="saveTransaction()" class="flex-1 py-3 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold shadow-md shadow-blue-500/20">
+                <button type="button" onclick="saveTransaction()" class="flex-1 py-3 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold shadow-md shadow-blue-500/20">
                     저장하기
                 </button>
             </div>
@@ -573,7 +556,7 @@
         <div class="bg-white dark:bg-toss-darkCard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto space-y-4">
             <div class="flex items-center justify-between">
                 <h3 id="card-modal-title" class="text-lg font-extrabold text-gray-900 dark:text-white">신용카드 등록</h3>
-                <button onclick="closeCardModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
+                <button type="button" onclick="closeCardModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -586,9 +569,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-gray-500 mb-1.5">카드 테마 색상</label>
-                    <div id="card-color-picker" class="flex items-center gap-2.5 flex-wrap">
-                        <!-- 동적 렌더링 -->
-                    </div>
+                    <div id="card-color-picker" class="flex items-center gap-2.5 flex-wrap"></div>
                 </div>
 
                 <div>
@@ -619,10 +600,10 @@
             </div>
 
             <div class="flex gap-2 pt-2">
-                <button id="btn-card-delete" onclick="requestDeleteCardFromModal()" class="hidden px-4 py-3 rounded-2xl bg-rose-50 dark:bg-rose-900/20 text-toss-red text-sm font-bold hover:bg-rose-100">
+                <button type="button" id="btn-card-delete" onclick="requestDeleteCardFromModal()" class="hidden px-4 py-3 rounded-2xl bg-rose-50 dark:bg-rose-900/20 text-toss-red text-sm font-bold hover:bg-rose-100">
                     삭제
                 </button>
-                <button onclick="saveCard()" class="flex-1 py-3 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold shadow-md shadow-blue-500/20">
+                <button type="button" onclick="saveCard()" class="flex-1 py-3 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold shadow-md shadow-blue-500/20">
                     카드 저장
                 </button>
             </div>
@@ -637,13 +618,11 @@
                     <h3 id="card-detail-title" class="text-lg font-extrabold text-gray-900 dark:text-white">카드 상세 내역</h3>
                     <p id="card-detail-subtitle" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5"></p>
                 </div>
-                <button onclick="closeCardDetailModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
+                <button type="button" onclick="closeCardDetailModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div id="card-detail-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800 my-3">
-                <!-- 동적 렌더링 -->
-            </div>
+            <div id="card-detail-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800 my-3"></div>
             <div class="pt-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
                 <span class="text-xs font-bold text-gray-500">해당 기간 합계</span>
                 <span id="card-detail-total" class="text-lg font-extrabold text-toss-blue">0원</span>
@@ -656,12 +635,12 @@
         <div class="bg-white dark:bg-toss-darkCard w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-slide-up space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-extrabold text-gray-900 dark:text-white">월 목표 예산 설정</h3>
-                <button onclick="closeBudgetModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
+                <button type="button" onclick="closeBudgetModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <input type="text" inputmode="numeric" id="input-budget" oninput="formatAmountInput(this)" class="w-full px-4 py-3 rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xl font-extrabold text-right outline-none focus:ring-2 focus:ring-toss-blue">
-            <button onclick="saveBudget()" class="w-full py-3 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold">
+            <button type="button" onclick="saveBudget()" class="w-full py-3 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold">
                 예산 저장
             </button>
         </div>
@@ -672,17 +651,17 @@
         <div class="bg-white dark:bg-toss-darkCard w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-slide-up space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-extrabold text-gray-900 dark:text-white">엑셀(CSV) 내보내기</h3>
-                <button onclick="closeExportModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
+                <button type="button" onclick="closeExportModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <p class="text-xs text-gray-500 dark:text-gray-400">엑셀에서 한글이 깨지지 않는 UTF-8 BOM 형식으로 다운로드됩니다.</p>
             <div class="space-y-2.5">
-                <button onclick="exportCSV('month')" class="w-full py-3 px-4 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold flex items-center justify-center gap-2">
+                <button type="button" onclick="exportCSV('month')" class="w-full py-3 px-4 rounded-2xl bg-toss-blue hover:bg-toss-blueHover text-white text-sm font-bold flex items-center justify-center gap-2">
                     <i data-lucide="calendar" class="w-4 h-4"></i>
                     <span>현재 선택된 월만 내보내기</span>
                 </button>
-                <button onclick="exportCSV('all')" class="w-full py-3 px-4 rounded-2xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm font-bold flex items-center justify-center gap-2">
+                <button type="button" onclick="exportCSV('all')" class="w-full py-3 px-4 rounded-2xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm font-bold flex items-center justify-center gap-2">
                     <i data-lucide="database" class="w-4 h-4"></i>
                     <span>전체 기간 내역 내보내기</span>
                 </button>
@@ -701,8 +680,8 @@
                 <p id="confirm-desc" class="text-xs text-gray-500 dark:text-gray-400 mt-1">삭제된 데이터는 복구할 수 없습니다.</p>
             </div>
             <div class="flex gap-2">
-                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-300">취소</button>
-                <button onclick="executeConfirmAction()" class="flex-1 py-2.5 rounded-xl bg-toss-red hover:bg-rose-600 text-white text-xs font-bold">영구 삭제</button>
+                <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-300">취소</button>
+                <button type="button" onclick="executeConfirmAction()" class="flex-1 py-2.5 rounded-xl bg-toss-red hover:bg-rose-600 text-white text-xs font-bold">영구 삭제</button>
             </div>
         </div>
     </div>
@@ -720,20 +699,18 @@
                         <p id="dup-modal-desc" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">날짜, 금액, 가맹점이 동일한 항목입니다.</p>
                     </div>
                 </div>
-                <button onclick="closeDupModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
+                <button type="button" onclick="closeDupModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <div id="dup-modal-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800 bg-gray-50 dark:bg-gray-800/60 rounded-2xl px-3.5 py-1 max-h-60">
-                <!-- 동적 렌더링 -->
-            </div>
+            <div id="dup-modal-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800 bg-gray-50 dark:bg-gray-800/60 rounded-2xl px-3.5 py-1 max-h-60"></div>
 
             <div class="flex flex-col sm:flex-row gap-2 pt-1">
-                <button id="dup-btn-secondary" onclick="handleDupSecondary()" class="flex-1 py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200">
+                <button type="button" id="dup-btn-secondary" onclick="handleDupSecondary()" class="flex-1 py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200">
                     취소
                 </button>
-                <button id="dup-btn-primary" onclick="handleDupPrimary()" class="flex-1 py-2.5 px-3 rounded-xl bg-toss-red hover:bg-rose-600 text-white text-xs font-bold shadow-sm">
+                <button type="button" id="dup-btn-primary" onclick="handleDupPrimary()" class="flex-1 py-2.5 px-3 rounded-xl bg-toss-red hover:bg-rose-600 text-white text-xs font-bold shadow-sm">
                     중복 제외(삭제)
                 </button>
             </div>
@@ -751,7 +728,7 @@
                     </h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">같은 동기화 코드를 사용하면 PC와 휴대폰이 실시간 연결됩니다.</p>
                 </div>
-                <button onclick="closeSyncModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
+                <button type="button" onclick="closeSyncModal()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -765,16 +742,16 @@
                 <div class="flex items-center justify-between gap-2">
                     <span id="sync-modal-code" class="text-xl font-mono font-extrabold tracking-wider text-toss-blue">BUDGET-0000</span>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="copySyncCode()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50 flex items-center gap-1">
+                        <button type="button" onclick="copySyncCode()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50 flex items-center gap-1">
                             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                             <span>복사</span>
                         </button>
-                        <button onclick="generateNewSyncCode()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50" title="새 코드 생성">
+                        <button type="button" onclick="generateNewSyncCode()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-200 shadow-xs hover:bg-gray-50" title="새 코드 생성">
                             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
                 </div>
-                <button onclick="copyShareLink()" class="w-full py-2.5 px-3 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 transition-colors">
+                <button type="button" onclick="copyShareLink()" class="w-full py-2.5 px-3 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 transition-colors">
                     <i data-lucide="link" class="w-4 h-4"></i>
                     <span>휴대폰 연동용 원클릭 링크 복사</span>
                 </button>
@@ -785,7 +762,7 @@
                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300">다른 기기의 동기화 코드 입력</label>
                 <div class="flex gap-2">
                     <input type="text" id="input-switch-sync-code" placeholder="예: BUDGET-4829" class="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm font-mono font-bold uppercase outline-none focus:ring-2 focus:ring-toss-blue">
-                    <button onclick="applyNewSyncCode()" class="px-4 py-2.5 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-bold hover:opacity-90 whitespace-nowrap">
+                    <button type="button" onclick="applyNewSyncCode()" class="px-4 py-2.5 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-bold hover:opacity-90 whitespace-nowrap">
                         연동하기
                     </button>
                 </div>
@@ -796,7 +773,7 @@
                 <summary class="text-xs font-bold text-gray-600 dark:text-gray-300 cursor-pointer flex items-center justify-between list-none py-1">
                     <span class="flex items-center gap-1.5">
                         <i data-lucide="settings" class="w-3.5 h-3.5 text-toss-blue"></i>
-                        외부 배포용 서버 / AI 키 설정 (Netlify 등)
+                        외부 배포용 서버 / AI 키 설정 (GitHub Pages 등)
                     </span>
                     <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
                 </summary>
@@ -807,21 +784,21 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-gray-500 mb-1">Gemini API Key (스크린샷/영수증 AI용)</label>
-                        <input type="password" id="input-custom-gemini-key" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-xs font-mono outline-none focus:ring-1 focus:ring-toss-blue">
+                        <input type="password" id="input-custom-gemini-key" placeholder="AIzaSy... 또는 AQ...." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-xs font-mono outline-none focus:ring-1 focus:ring-toss-blue">
                     </div>
-                    <button onclick="saveExternalConfig()" class="w-full py-2.5 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-bold">
-                        설정 저장 및 적용
+                    <button type="button" onclick="saveExternalConfig()" class="w-full py-2.5 rounded-xl bg-toss-blue hover:bg-toss-blueHover text-white text-xs font-bold">
+                        설정 저장 및 다시 연결
                     </button>
                 </div>
             </details>
 
-            <!-- 데이터 관리 (샘플 넣기 / 전체 초기화) -->
+            <!-- 데이터 관리 -->
             <div class="pt-3 border-t border-gray-100 dark:border-gray-800 grid grid-cols-2 gap-2">
-                <button onclick="insertSampleDataManually()" class="py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-1.5">
+                <button type="button" onclick="insertSampleDataManually()" class="py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-1.5">
                     <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
                     <span>샘플 데이터 넣기</span>
                 </button>
-                <button onclick="requestResetAllData()" class="py-2.5 px-3 rounded-xl bg-rose-50 dark:bg-rose-900/20 hover:bg-rose-100 text-xs font-bold text-toss-red flex items-center justify-center gap-1.5">
+                <button type="button" onclick="requestResetAllData()" class="py-2.5 px-3 rounded-xl bg-rose-50 dark:bg-rose-900/20 hover:bg-rose-100 text-xs font-bold text-toss-red flex items-center justify-center gap-1.5">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     <span>전체 데이터 초기화</span>
                 </button>
@@ -918,6 +895,15 @@
         const sanitizeSyncCode = code => String(code || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24);
         const makeId = prefix => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function showToast(msg) {
             const el = document.getElementById('toast');
             document.getElementById('toast-msg').textContent = msg;
@@ -946,6 +932,38 @@
             const num = input.value.replace(/[^0-9]/g, '');
             input.value = num ? Number(num).toLocaleString('ko-KR') : '';
         };
+
+        // ==================== 결제수단 & 셀렉트 동기화 ====================
+        function getAllPaymentMethods() {
+            const cardNames = state.cards.map(c => c.name).filter(Boolean);
+            return [...new Set([...cardNames, ...DEFAULT_PAYMENTS])];
+        }
+
+        function refreshPaymentSelects() {
+            const methods = getAllPaymentMethods();
+            const opts = methods.map(m => `<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`).join('');
+
+            const txPay = document.getElementById('tx-payment');
+            if (txPay) {
+                const prev = txPay.value;
+                txPay.innerHTML = opts;
+                if (methods.includes(prev)) txPay.value = prev;
+            }
+
+            const filterPay = document.getElementById('filter-payment');
+            if (filterPay) {
+                const prev = filterPay.value;
+                filterPay.innerHTML = '<option value="all">전체 결제수단</option>' + opts;
+                if (prev === 'all' || methods.includes(prev)) filterPay.value = prev;
+            }
+
+            const uploadPay = document.getElementById('upload-default-payment');
+            if (uploadPay) {
+                const prev = uploadPay.value;
+                uploadPay.innerHTML = opts;
+                if (methods.includes(prev)) uploadPay.value = prev;
+            }
+        }
 
         // ==================== 동기화 코드 & 로컬 캐시 ====================
         function initSyncCode() {
@@ -1014,7 +1032,6 @@
         async function initFirebase() {
             try {
                 let firebaseConfig = null;
-                // 외부 배포용 사용자 커스텀 설정이 있으면 우선 적용, 없으면 Canvas 환경 기본 설정 사용
                 let customRaw = '';
                 try { customRaw = localStorage.getItem('sb_pro_custom_firebase') || ''; } catch (_) {}
 
@@ -1032,7 +1049,6 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // RULE 3: 인증 먼저 완료
                 if (!customRaw && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
@@ -1068,12 +1084,11 @@
             unsubscribeAll();
             const safeCode = sanitizeSyncCode(state.syncCode);
 
-            // RULE 1 & RULE 2 준수: public/data 하위 컬렉션, 복합 쿼리 없이 전체 구독 후 메모리 정렬
             const txRef = collection(db, 'artifacts', appId, 'public', 'data', `tx_${safeCode}`);
             unsubTx = onSnapshot(txRef, (snap) => {
                 const list = [];
                 snap.forEach(d => list.push({ ...d.data(), id: d.id }));
-                list.sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : (b.createdAt || 0) - (a.createdAt || 0)));
+                list.sort((a, b) => (b.date !== a.date ? String(b.date || '').localeCompare(String(a.date || '')) : (b.createdAt || 0) - (a.createdAt || 0)));
                 state.transactions = list;
                 saveLocalCache();
                 renderAll();
@@ -1110,13 +1125,12 @@
         window.switchTab = function(tab) {
             state.currentTab = tab;
             document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
-            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            const activeSection = document.getElementById(`tab-${tab}`);
+            if (activeSection) activeSection.classList.remove('hidden');
 
-            // 월 선택기는 대시보드, 내역, 통계에서만 표시
             const showMonthBar = ['dashboard', 'transactions', 'stats'].includes(tab);
             document.getElementById('month-selector-bar').classList.toggle('hidden', !showMonthBar);
 
-            // 데스크톱 네비 스타일
             document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
                 const active = btn.dataset.tab === tab;
                 btn.className = active
@@ -1124,7 +1138,6 @@
                     : 'nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/70 transition-all';
             });
 
-            // 모바일 네비 스타일
             document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
                 const active = btn.dataset.tab === tab;
                 btn.className = active
@@ -1150,7 +1163,7 @@
             renderAll();
         };
 
-        // ==================== 카드 정산 기간 & 결제 대금 계산 엔진 ====================
+        // ==================== 카드 정산 기간 & 결제 대금 계산 ====================
         function getLastDayOfMonth(year, monthIndex0) {
             return new Date(year, monthIndex0 + 1, 0).getDate();
         }
@@ -1191,7 +1204,6 @@
             today.setHours(0, 0, 0, 0);
             const payDay = Number(card.paymentDay) || 14;
 
-            // 이번 결제일 계산 (오늘 포함 이후 가장 가까운 결제일)
             let curPayDate = buildDate(today.getFullYear(), today.getMonth(), payDay);
             if (curPayDate < today) {
                 curPayDate = buildDate(today.getFullYear(), today.getMonth() + 1, payDay);
@@ -1234,7 +1246,7 @@
         // ==================== 렌더링 함수들 ====================
         function getMonthTransactions(y = state.year, m = state.month) {
             const prefix = `${y}-${pad2(m)}`;
-            return state.transactions.filter(t => (t.date || '').startsWith(prefix));
+            return state.transactions.filter(t => String(t.date || '').startsWith(prefix));
         }
 
         function renderAll() {
@@ -1243,7 +1255,7 @@
             if (state.currentTab === 'transactions') renderTransactions();
             if (state.currentTab === 'cards') renderCards();
             if (state.currentTab === 'stats') renderStats();
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function renderTxRowHTML(t, showCheckbox = false) {
@@ -1251,27 +1263,104 @@
             const sign = isIncome ? '+' : '-';
             const colorClass = isIncome ? 'text-toss-green' : 'text-gray-900 dark:text-white';
             const isChecked = state.selectedTxIds.has(t.id);
-            const rowClick = showCheckbox ? `toggleSelectTx('${t.id}')` : `openTransactionModal('${t.id}')`;
             const selectedBg = showCheckbox && isChecked ? 'bg-blue-50/70 dark:bg-blue-900/20' : '';
+            const safeId = escapeHTML(t.id);
+            const safeMemo = escapeHTML(t.memo || t.category || '내역');
+            const safeCat = escapeHTML(t.category || '기타');
+            const safePay = escapeHTML(t.paymentMethod || '기타');
+            const safeDate = escapeHTML(t.date || '');
 
             return `
-                <div onclick="${rowClick}" class="py-3.5 flex items-center justify-between gap-3 hover:bg-gray-50/80 dark:hover:bg-gray-800/50 px-2 -mx-2 rounded-2xl cursor-pointer transition-colors ${selectedBg}">
+                <div data-tx-row="${safeId}" class="py-3.5 flex items-center justify-between gap-3 hover:bg-gray-50/80 dark:hover:bg-gray-800/50 px-2 -mx-2 rounded-2xl cursor-pointer transition-colors ${selectedBg}">
                     <div class="flex items-center gap-3 min-w-0">
-                        ${showCheckbox ? `
-                            <input type="checkbox" ${isChecked ? 'checked' : ''} onclick="event.stopPropagation(); toggleSelectTx('${t.id}')" class="w-4 h-4 rounded accent-toss-blue shrink-0 cursor-pointer">
-                        ` : ''}
+                        ${showCheckbox ? `<input type="checkbox" data-tx-check="${safeId}" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded accent-toss-blue shrink-0 cursor-pointer">` : ''}
                         <div class="w-10 h-10 rounded-2xl ${isIncome ? 'bg-emerald-50 dark:bg-emerald-900/20 text-toss-green' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'} flex items-center justify-center shrink-0 text-xs font-extrabold">
-                            ${(t.category || '기타').slice(0, 2)}
+                            ${safeCat.slice(0, 2)}
                         </div>
                         <div class="min-w-0">
-                            <p class="text-sm font-bold text-gray-900 dark:text-white truncate">${t.memo || t.category}</p>
-                            <p class="text-[11px] text-gray-400 truncate">${t.date} · ${t.category} · ${t.paymentMethod || '기타'}</p>
+                            <p class="text-sm font-bold text-gray-900 dark:text-white truncate">${safeMemo}</p>
+                            <p class="text-[11px] text-gray-400 truncate">${safeDate} · ${safeCat} · ${safePay}</p>
                         </div>
                     </div>
                     <div class="text-right shrink-0">
                         <p class="text-sm font-extrabold ${colorClass}">${sign}${formatKRW(t.amount)}</p>
                     </div>
                 </div>`;
+        }
+
+        function renderDashboard() {
+            const list = getMonthTransactions();
+            const income = list.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+            const expense = list.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+            const balance = income - expense;
+
+            document.getElementById('dash-income').textContent = formatKRW(income);
+            document.getElementById('dash-expense').textContent = formatKRW(expense);
+            document.getElementById('dash-balance').textContent = formatKRW(balance);
+
+            // 월 목표 예산
+            const budget = Math.max(1, Number(state.monthlyBudget) || 1500000);
+            const pct = Math.round((expense / budget) * 100);
+            const barWidth = Math.min(100, pct);
+            const barEl = document.getElementById('dash-budget-bar');
+            const pctEl = document.getElementById('dash-budget-percent');
+            const statusEl = document.getElementById('dash-budget-status');
+
+            document.getElementById('dash-budget-text').textContent = `${formatKRW(expense)} / ${formatKRW(budget)}`;
+            pctEl.textContent = `${pct}%`;
+            barEl.style.width = `${barWidth}%`;
+
+            if (pct >= 100) {
+                barEl.className = 'h-full bg-toss-red rounded-full transition-all duration-500';
+                pctEl.className = 'text-2xl font-extrabold text-toss-red';
+                statusEl.textContent = `목표 예산을 ${formatKRW(expense - budget)} 초과했습니다!`;
+                statusEl.className = 'text-xs font-bold text-toss-red mt-0.5';
+            } else if (pct >= 80) {
+                barEl.className = 'h-full bg-toss-amber rounded-full transition-all duration-500';
+                pctEl.className = 'text-2xl font-extrabold text-toss-amber';
+                statusEl.textContent = `예산의 ${pct}%를 사용했습니다. 지출에 주의하세요.`;
+                statusEl.className = 'text-xs font-bold text-amber-600 dark:text-amber-400 mt-0.5';
+            } else {
+                barEl.className = 'h-full bg-toss-blue rounded-full transition-all duration-500';
+                pctEl.className = 'text-2xl font-extrabold text-toss-blue';
+                statusEl.textContent = `목표 예산까지 ${formatKRW(budget - expense)} 남았습니다.`;
+                statusEl.className = 'text-xs font-semibold text-gray-500 dark:text-gray-400 mt-0.5';
+            }
+
+            // 다가오는 카드 결제 예정
+            const upBox = document.getElementById('dash-upcoming-cards');
+            if (state.cards.length === 0) {
+                upBox.innerHTML = `<p class="text-xs text-gray-400 py-4 text-center">등록된 신용카드가 없습니다.</p>`;
+            } else {
+                const sortedCards = state.cards
+                    .map(c => ({ card: c, bill: calculateCardBilling(c) }))
+                    .sort((a, b) => a.bill.dDay - b.bill.dDay)
+                    .slice(0, 3);
+
+                upBox.innerHTML = sortedCards.map(({ card, bill }) => {
+                    const dBadge = bill.dDay === 0 ? '오늘' : `D-${bill.dDay}`;
+                    return `
+                        <div data-card-detail="${escapeHTML(card.id)}" data-card-mode="current" class="flex items-center justify-between p-3 rounded-2xl bg-gray-50 dark:bg-gray-800/60 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-3 h-8 rounded-full shrink-0" style="background:${escapeHTML(card.color || '#3182F6')}"></span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-extrabold text-gray-900 dark:text-white truncate">${escapeHTML(card.name)}</p>
+                                    <p class="text-[11px] text-gray-400">${bill.curPayDateStr} 결제 (${dBadge})</p>
+                                </div>
+                            </div>
+                            <span class="text-sm font-extrabold text-toss-blue shrink-0">${formatKRW(bill.curTotal)}</span>
+                        </div>`;
+                }).join('');
+            }
+
+            // 최근 거래 내역
+            const recentEl = document.getElementById('dash-recent-list');
+            const recent = list.slice(0, 6);
+            if (recent.length === 0) {
+                recentEl.innerHTML = `<p class="text-xs text-gray-400 py-8 text-center">이번 달 거래 내역이 없습니다.</p>`;
+            } else {
+                recentEl.innerHTML = recent.map(t => renderTxRowHTML(t, false)).join('');
+            }
         }
 
         function getFilteredMonthTransactions() {
@@ -1295,6 +1384,7 @@
         window.toggleSelectMode = function(force) {
             state.selectMode = typeof force === 'boolean' ? force : !state.selectMode;
             if (!state.selectMode) state.selectedTxIds.clear();
+
             const btn = document.getElementById('btn-toggle-select-mode');
             const bar = document.getElementById('bulk-delete-bar');
             if (state.selectMode) {
@@ -1308,12 +1398,12 @@
             renderTransactions();
         };
 
-        window.toggleSelectTx = function(id) {
+        function toggleSelectTx(id) {
             if (state.selectedTxIds.has(id)) state.selectedTxIds.delete(id);
             else state.selectedTxIds.add(id);
             updateBulkSelectCount();
             renderTransactions();
-        };
+        }
 
         window.toggleSelectAllVisible = function() {
             const visible = getFilteredMonthTransactions();
@@ -1371,7 +1461,6 @@
                 return;
             }
 
-            // 일자별 그룹화
             const groups = {};
             filtered.forEach(t => {
                 const d = t.date || '날짜 미상';
@@ -1387,7 +1476,7 @@
                 return `
                     <div class="bg-white dark:bg-toss-darkCard rounded-3xl p-5 shadow-xs border border-gray-100 dark:border-gray-800">
                         <div class="flex items-center justify-between pb-3 mb-1 border-b border-gray-100 dark:border-gray-800">
-                            <span class="text-xs font-extrabold text-gray-600 dark:text-gray-300">${date}</span>
+                            <span class="text-xs font-extrabold text-gray-600 dark:text-gray-300">${escapeHTML(date)}</span>
                             <div class="flex items-center gap-2 text-[11px] font-bold">
                                 ${dayInc > 0 ? `<span class="text-toss-green">+${formatKRW(dayInc)}</span>` : ''}
                                 ${dayExp > 0 ? `<span class="text-gray-500 dark:text-gray-400">-${formatKRW(dayExp)}</span>` : ''}
@@ -1411,7 +1500,7 @@
                 grid.innerHTML = `
                     <div class="md:col-span-2 bg-white dark:bg-toss-darkCard rounded-3xl p-12 text-center border border-gray-100 dark:border-gray-800 space-y-3">
                         <p class="text-sm font-bold text-gray-500">아직 등록된 신용카드가 없습니다.</p>
-                        <button onclick="openCardModal()" class="px-4 py-2.5 rounded-2xl bg-toss-blue text-white text-xs font-bold">첫 신용카드 등록하기</button>
+                        <button type="button" onclick="openCardModal()" class="px-4 py-2.5 rounded-2xl bg-toss-blue text-white text-xs font-bold">첫 신용카드 등록하기</button>
                     </div>`;
                 return;
             }
@@ -1421,26 +1510,25 @@
                 totalCur += b.curTotal;
                 totalNext += b.nextTotal;
                 const dBadge = b.dDay === 0 ? '오늘 결제' : `D-${b.dDay}`;
+                const safeCardId = escapeHTML(card.id);
 
                 return `
                     <div class="bg-white dark:bg-toss-darkCard rounded-3xl overflow-hidden shadow-xs border border-gray-100 dark:border-gray-800 flex flex-col">
-                        <!-- 카드 헤더 -->
-                        <div class="p-5 text-white flex items-center justify-between" style="background: ${card.color || '#1E293B'}">
+                        <div class="p-5 text-white flex items-center justify-between" style="background: ${escapeHTML(card.color || '#1E293B')}">
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <h3 class="text-base font-extrabold">${card.name}</h3>
+                                    <h3 class="text-base font-extrabold">${escapeHTML(card.name)}</h3>
                                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20">${dBadge}</span>
                                 </div>
-                                <p class="text-[11px] text-white/80 mt-0.5">매월 ${card.paymentDay}일 결제</p>
+                                <p class="text-[11px] text-white/80 mt-0.5">매월 ${Number(card.paymentDay) || 14}일 결제</p>
                             </div>
-                            <button onclick="openCardModal('${card.id}')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition-colors" title="카드 설정 수정">
+                            <button type="button" data-card-edit="${safeCardId}" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition-colors" title="카드 설정 수정">
                                 <i data-lucide="settings-2" class="w-4 h-4"></i>
                             </button>
                         </div>
 
-                        <!-- 정산 금액 2종 -->
                         <div class="p-5 space-y-3 flex-1">
-                            <div onclick="openCardDetail('${card.id}', 'current')" class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-900/20 hover:bg-blue-100/70 dark:hover:bg-blue-900/30 cursor-pointer transition-colors">
+                            <div data-card-detail="${safeCardId}" data-card-mode="current" class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-900/20 hover:bg-blue-100/70 dark:hover:bg-blue-900/30 cursor-pointer transition-colors">
                                 <div class="flex items-center justify-between">
                                     <span class="text-xs font-bold text-toss-blue">이번 결제일 청구 예정 (${b.curPayDateStr})</span>
                                     <span class="text-[11px] text-gray-500 dark:text-gray-400">${b.curTx.length}건 ›</span>
@@ -1449,7 +1537,7 @@
                                 <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">정산기간: ${b.curCycle.startStr} ~ ${b.curCycle.endStr}</p>
                             </div>
 
-                            <div onclick="openCardDetail('${card.id}', 'next')" class="p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors">
+                            <div data-card-detail="${safeCardId}" data-card-mode="next" class="p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors">
                                 <div class="flex items-center justify-between">
                                     <span class="text-xs font-bold text-gray-600 dark:text-gray-300">다음 결제일 누적 예정 (${b.nextPayDateStr})</span>
                                     <span class="text-[11px] text-gray-400">${b.nextTx.length}건 ›</span>
@@ -1540,14 +1628,7 @@
                 }
             });
 
-            // 3. 순위 리스트
-            const rankEl = document.getElementById('stats-ranking-list');
-            if (sortedCats.length === 0) {
-                rankEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-6">이번 달 지출 내역이 없습니다.</p>`;
-            } else {
-                rankEl.innerHTML = sortedCats.map(([cat, amt], idx) => {
-                    const pct = totalExp > 0 ? Math.round((amt / totalExp) * 100) : 0;
-            // 3. 순위 리스트 (클릭 시 상세 내역 아코디언 토글)
+            // 3. 카테고리별 지출 순위 (클릭 시 상세 내역 토글)
             const rankEl = document.getElementById('stats-ranking-list');
             if (sortedCats.length === 0) {
                 rankEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-6">이번 달 지출 내역이 없습니다.</p>`;
@@ -1558,15 +1639,15 @@
                     const isOpen = state.expandedStatCategories.has(cat);
                     const catItems = list
                         .filter(t => (t.category || '기타 지출') === cat)
-                        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
                     return `
                         <div class="rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors">
-                            <button type="button" onclick="toggleStatCategory('${cat.replace(/'/g, "\\'")}')" class="w-full p-3.5 text-left hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors space-y-2">
+                            <button type="button" data-stat-cat="${escapeHTML(cat)}" class="w-full p-3.5 text-left hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors space-y-2">
                                 <div class="flex items-center justify-between text-xs font-bold">
                                     <div class="flex items-center gap-2">
                                         <span class="w-5 h-5 rounded-lg flex items-center justify-center text-[10px] text-white" style="background:${color}">${idx + 1}</span>
-                                        <span class="text-gray-800 dark:text-gray-200">${cat}</span>
+                                        <span class="text-gray-800 dark:text-gray-200">${escapeHTML(cat)}</span>
                                         <span class="text-[11px] font-semibold text-gray-400">(${catItems.length}건)</span>
                                     </div>
                                     <div class="flex items-center gap-2">
@@ -1582,10 +1663,10 @@
                             ${isOpen ? `
                                 <div class="bg-gray-50/80 dark:bg-gray-800/40 px-4 py-2 border-t border-gray-100 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800">
                                     ${catItems.map(t => `
-                                        <div onclick="openTransactionModal('${t.id}')" class="py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:opacity-80">
+                                        <div data-tx-row="${escapeHTML(t.id)}" class="py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:opacity-80">
                                             <div class="min-w-0">
-                                                <p class="text-xs font-bold text-gray-800 dark:text-gray-200 truncate">${t.memo || t.category}</p>
-                                                <p class="text-[11px] text-gray-400">${t.date} · ${t.paymentMethod || '기타'}</p>
+                                                <p class="text-xs font-bold text-gray-800 dark:text-gray-200 truncate">${escapeHTML(t.memo || t.category)}</p>
+                                                <p class="text-[11px] text-gray-400">${escapeHTML(t.date)} · ${escapeHTML(t.paymentMethod || '기타')}</p>
                                             </div>
                                             <span class="text-xs font-extrabold text-gray-900 dark:text-white shrink-0">${formatKRW(t.amount)}</span>
                                         </div>
@@ -1594,14 +1675,23 @@
                             ` : ''}
                         </div>`;
                 }).join('');
-                lucide.createIcons();
+                if (typeof lucide !== 'undefined') lucide.createIcons();
             }
         }
 
-        window.toggleStatCategory = function(cat) {
-            if (state.expandedStatCategories.has(cat)) state.expandedStatCategories.delete(cat);
-            else state.expandedStatCategories.add(cat);
-            renderStats();
+        // ==================== 거래 내역 CRUD ====================
+        window.setFormType = function(type) {
+            state.formType = type;
+            const isExp = type === 'expense';
+            document.getElementById('btn-type-expense').className = isExp
+                ? 'py-2.5 rounded-xl text-xs font-extrabold bg-white dark:bg-gray-700 text-toss-red shadow-xs transition-all'
+                : 'py-2.5 rounded-xl text-xs font-extrabold text-gray-500 transition-all';
+            document.getElementById('btn-type-income').className = !isExp
+                ? 'py-2.5 rounded-xl text-xs font-extrabold bg-white dark:bg-gray-700 text-toss-green shadow-xs transition-all'
+                : 'py-2.5 rounded-xl text-xs font-extrabold text-gray-500 transition-all';
+
+            const cats = isExp ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
+            document.getElementById('tx-category').innerHTML = cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
         };
 
         window.openTransactionModal = function(txId = null) {
@@ -1613,13 +1703,29 @@
                 const tx = state.transactions.find(t => t.id === txId);
                 if (!tx) return;
                 document.getElementById('tx-modal-title').textContent = '내역 수정';
-                setFormType(tx.type || 'expense');
+                window.setFormType(tx.type || 'expense');
                 document.getElementById('tx-amount').value = Number(tx.amount || 0).toLocaleString('ko-KR');
                 document.getElementById('tx-date').value = tx.date || todayStr();
                 document.getElementById('tx-category').value = tx.category || EXPENSE_CATEGORIES[0];
                 document.getElementById('tx-payment').value = tx.paymentMethod || getAllPaymentMethods()[0];
                 document.getElementById('tx-memo').value = tx.memo || '';
                 delBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('tx-modal-title').textContent = '내역 추가';
+                window.setFormType('expense');
+                document.getElementById('tx-amount').value = '';
+                document.getElementById('tx-date').value = todayStr();
+                document.getElementById('tx-memo').value = '';
+                delBtn.classList.add('hidden');
+            }
+            document.getElementById('tx-modal').classList.remove('hidden');
+        };
+
+        window.closeTransactionModal = function() {
+            document.getElementById('tx-modal').classList.add('hidden');
+            state.editingTxId = null;
+        };
+
         window.saveTransaction = async function(skipDupCheck = false) {
             const amount = Number(document.getElementById('tx-amount').value.replace(/[^0-9]/g, ''));
             const date = document.getElementById('tx-date').value;
@@ -1632,7 +1738,6 @@
 
             const finalMemo = memo || category;
 
-            // 수동 입력 시 중복 검사 경고 팝업
             if (!skipDupCheck && isDuplicateTx(date, amount, finalMemo, state.editingTxId)) {
                 openDupModal(
                     '중복된 거래 내역이 있습니다',
@@ -1641,7 +1746,7 @@
                     '중복 제외(저장 안 함)',
                     () => { showToast('중복 항목 저장을 취소했습니다.'); },
                     '무시하고 저장',
-                    () => { saveTransaction(true); }
+                    () => { window.saveTransaction(true); }
                 );
                 return;
             }
@@ -1680,7 +1785,7 @@
                     saveLocalCache();
                     renderAll();
                 }
-                closeTransactionModal();
+                window.closeTransactionModal();
             } catch (err) {
                 console.error(err);
                 showToast('저장 실패: ' + err.message);
@@ -1692,7 +1797,7 @@
             const targetId = state.editingTxId;
             openConfirmModal('거래 내역을 삭제할까요?', '삭제 후 새로고침해도 영구적으로 복원되지 않습니다.', async () => {
                 await deleteTransactionById(targetId);
-                closeTransactionModal();
+                window.closeTransactionModal();
             });
         };
 
@@ -1715,14 +1820,9 @@
         // ==================== 카드 CRUD ====================
         function renderCardColorPicker() {
             document.getElementById('card-color-picker').innerHTML = CARD_COLORS.map(c => `
-                <button type="button" onclick="selectCardColor('${c}')" class="w-8 h-8 rounded-full transition-transform ${state.selectedCardColor === c ? 'ring-2 ring-offset-2 ring-toss-blue scale-110' : ''}" style="background:${c}"></button>
+                <button type="button" data-card-color="${c}" class="w-8 h-8 rounded-full transition-transform ${state.selectedCardColor === c ? 'ring-2 ring-offset-2 ring-toss-blue scale-110' : ''}" style="background:${c}"></button>
             `).join('');
         }
-
-        window.selectCardColor = function(color) {
-            state.selectedCardColor = color;
-            renderCardColorPicker();
-        };
 
         window.toggleCustomCycleInputs = function() {
             const isCustom = document.getElementById('card-cycle-type').value === 'custom';
@@ -1755,7 +1855,7 @@
                 delBtn.classList.add('hidden');
             }
             renderCardColorPicker();
-            toggleCustomCycleInputs();
+            window.toggleCustomCycleInputs();
             document.getElementById('card-modal').classList.remove('hidden');
         };
 
@@ -1801,7 +1901,7 @@
                     renderAll();
                     showToast('카드 정보가 저장되었습니다.');
                 }
-                closeCardModal();
+                window.closeCardModal();
             } catch (err) {
                 console.error(err);
                 showToast('카드 저장 실패: ' + err.message);
@@ -1821,7 +1921,7 @@
                     saveLocalCache();
                     refreshPaymentSelects();
                     renderAll();
-                    closeCardModal();
+                    window.closeCardModal();
                     showToast('카드가 영구 삭제되었습니다.');
                 } catch (err) {
                     showToast('카드 삭제 실패: ' + err.message);
@@ -1829,7 +1929,7 @@
             });
         };
 
-        window.openCardDetail = function(cardId, mode) {
+        function openCardDetail(cardId, mode) {
             const card = state.cards.find(c => c.id === cardId);
             if (!card) return;
             const b = calculateCardBilling(card);
@@ -1849,14 +1949,14 @@
                 box.innerHTML = list.map(t => `
                     <div class="py-3 flex items-center justify-between">
                         <div>
-                            <p class="text-sm font-bold text-gray-900 dark:text-white">${t.memo || t.category}</p>
-                            <p class="text-[11px] text-gray-400">${t.date} · ${t.category}</p>
+                            <p class="text-sm font-bold text-gray-900 dark:text-white">${escapeHTML(t.memo || t.category)}</p>
+                            <p class="text-[11px] text-gray-400">${escapeHTML(t.date)} · ${escapeHTML(t.category)}</p>
                         </div>
                         <span class="text-sm font-extrabold text-gray-900 dark:text-white">${formatKRW(t.amount)}</span>
                     </div>`).join('');
             }
             document.getElementById('card-detail-modal').classList.remove('hidden');
-        };
+        }
 
         window.closeCardDetailModal = function() {
             document.getElementById('card-detail-modal').classList.add('hidden');
@@ -1891,9 +1991,10 @@
         function normalizeDateStr(val) {
             if (val === null || val === undefined || val === '') return null;
 
-            // 1. JS Date 객체 (SheetJS cellDates: true)
+            // 1. JS Date 객체 (SheetJS cellDates: true) - 타임존 오차 보정
             if (val instanceof Date && !isNaN(val.getTime())) {
-                return fmtDate(val);
+                const adjusted = new Date(val.getTime() + 12 * 60 * 60 * 1000);
+                return `${adjusted.getUTCFullYear()}-${pad2(adjusted.getUTCMonth() + 1)}-${pad2(adjusted.getUTCDate())}`;
             }
 
             // 2. 엑셀 시리얼 넘버 (예: 45627 -> 2024-12-01)
@@ -1911,20 +2012,26 @@
                 }
             }
 
-            // 3. 문자열 정규화 (공백, 줄바꿈, 시분초 제거)
+            // 3. 문자열 정규화 (공백, 줄바꿈, 요일, 시분초 포함 모두 처리)
             const s = String(val).trim().replace(/\s+/g, ' ');
 
-            // 3-1. YYYY-MM-DD / YYYY.MM.DD / YYYY/MM/DD / YYYY년 MM월 DD일 (뒤에 시분초가 붙어도 매칭)
-            let m = s.match(/(\d{4})[-./년\s]+(\d{1,2})[-./월\s]+(\d{1,2})/);
-            if (m) return `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+            // 3-1. YYYY-MM-DD / YYYY.MM.DD / YYYY/MM/DD / YYYY년 MM월 DD일
+            let m = s.match(/((?:19|20)\d{2})[-./년\s]+(\d{1,2})[-./월\s]+(\d{1,2})/);
+            if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[3]) >= 1 && Number(m[3]) <= 31) {
+                return `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+            }
 
             // 3-2. 8자리 숫자 (예: 20261201 또는 20261201132500)
             m = s.match(/^((?:19|20)\d{2})(\d{2})(\d{2})(?:\D|$|\d{4,6})/);
-            if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+            if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[3]) >= 1 && Number(m[3]) <= 31) {
+                return `${m[1]}-${m[2]}-${m[3]}`;
+            }
 
-            // 3-3. YY.MM.DD / YY-MM-DD / YY/MM/DD (2자리 연도)
+            // 3-3. YY.MM.DD / YY-MM-DD / YY/MM/DD
             m = s.match(/^(\d{2})[-./](\d{1,2})[-./](\d{1,2})(?:\D|$)/);
-            if (m) return `20${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+            if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[3]) >= 1 && Number(m[3]) <= 31) {
+                return `20${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+            }
 
             // 3-4. 6자리 숫자 (YYMMDD)
             m = s.match(/^(\d{2})(\d{2})(\d{2})$/);
@@ -1964,13 +2071,13 @@
                     const sheet = wb.Sheets[wb.SheetNames[0]];
                     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: true });
 
-                    // 1. 한국 카드사 명세서 헤더 행 자동 탐지 (이용일자 최우선)
                     let headerIdx = -1;
                     let colDate = -1, colMerchant = -1, colAmount = -1;
 
+                    // 1. 상위 40행에서 한국 카드사 명세서 헤더 행 탐지
                     for (let i = 0; i < Math.min(rows.length, 40); i++) {
                         const r = (rows[i] || []).map(c => String(c || '').replace(/\s+/g, '').toLowerCase());
-                        const dIdx = r.findIndex(c => /이용일자|이용일|승인일자|승인일|거래일자|거래일|사용일자|사용일|결제일|일자|날짜|date/.test(c));
+                        const dIdx = r.findIndex(c => /이용일자|이용일|승인일자|승인일|거래일자|거래일|사용일자|사용일|매출일|결제일|일자|날짜|date/.test(c));
                         const mIdx = r.findIndex(c => /가맹점명|가맹점|사용처|이용처|상호|내용|적요|거래처|merchant/.test(c));
                         const aIdx = r.findIndex(c => /이용금액|승인금액|결제금액|청구금액|원금|금액|출금|amount/.test(c));
                         if (dIdx !== -1 && aIdx !== -1) {
@@ -1982,9 +2089,9 @@
                         }
                     }
 
-                    // 2. 헤더가 없는 경우 데이터 행 패턴 분석으로 컬럼 자동 추론
+                    // 2. 헤더가 없으면 데이터 행 패턴으로 자동 추론
                     if (headerIdx === -1) {
-                        for (let i = 0; i < Math.min(rows.length, 20); i++) {
+                        for (let i = 0; i < Math.min(rows.length, 25); i++) {
                             const row = rows[i] || [];
                             let foundD = -1, foundA = -1, foundM = -1;
                             row.forEach((cell, cIdx) => {
@@ -2021,7 +2128,6 @@
                         const merchant = String(row[colMerchant] || '').trim();
                         if (!amt || amt <= 0 || !merchant || /합계|소계|총계|결제예정/.test(merchant)) continue;
 
-                        // 지정된 날짜 컬럼 파싱 실패 시 같은 행의 다른 셀에서도 날짜 탐색
                         let date = normalizeDateStr(row[colDate]);
                         if (!date) {
                             for (let c = 0; c < row.length; c++) {
@@ -2094,10 +2200,10 @@
             let apiKey = "";
             try {
                 const customKey = localStorage.getItem('sb_pro_custom_gemini_key');
-                if (customKey) apiKey = customKey;
+                if (customKey) apiKey = customKey.trim();
             } catch (_) {}
 
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
             const prompt = `이 이미지는 한국 카드 앱 이용내역 스크린샷 또는 영수증입니다.
 모든 지출 내역을 찾아 JSON 배열로 반환하세요.
 규칙:
@@ -2215,7 +2321,7 @@
                 }
             } catch (err) {
                 console.error(err);
-                showToast('AI 인식 실패: 외부 배포 시 기기 연동 설정에서 Gemini API 키를 입력해주세요.');
+                showToast('AI 인식 실패: 기기 연동 설정에서 Gemini API 키를 확인해주세요.');
             } finally {
                 loadingBox.classList.add('hidden');
             }
@@ -2235,32 +2341,49 @@
             tbody.innerHTML = state.parsedItems.map((item, idx) => `
                 <tr class="${item.isDuplicate ? 'bg-amber-50/50 dark:bg-amber-900/10' : ''}">
                     <td class="py-2.5 px-2">
-                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="updateParsedItem(${idx}, 'checked', this.checked)" class="rounded accent-toss-blue w-4 h-4">
+                        <input type="checkbox" ${item.checked ? 'checked' : ''} data-parsed-idx="${idx}" data-parsed-field="checked" class="rounded accent-toss-blue w-4 h-4">
                     </td>
                     <td class="py-2.5 px-2">
-                        <input type="date" value="${item.date}" onchange="updateParsedItem(${idx}, 'date', this.value)" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs">
+                        <input type="date" value="${escapeHTML(item.date)}" data-parsed-idx="${idx}" data-parsed-field="date" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs">
                     </td>
                     <td class="py-2.5 px-2">
-                        <input type="text" value="${item.memo}" onchange="updateParsedItem(${idx}, 'memo', this.value)" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-semibold">
+                        <input type="text" value="${escapeHTML(item.memo)}" data-parsed-idx="${idx}" data-parsed-field="memo" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-semibold">
                     </td>
                     <td class="py-2.5 px-2">
-                        <select onchange="updateParsedItem(${idx}, 'category', this.value)" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs">
-                            ${EXPENSE_CATEGORIES.map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                        <select data-parsed-idx="${idx}" data-parsed-field="category" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs">
+                            ${EXPENSE_CATEGORIES.map(c => `<option value="${escapeHTML(c)}" ${item.category === c ? 'selected' : ''}>${escapeHTML(c)}</option>`).join('')}
                         </select>
                     </td>
                     <td class="py-2.5 px-2">
-                        <select onchange="updateParsedItem(${idx}, 'paymentMethod', this.value)" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs">
-                            ${methods.map(m => `<option value="${m}" ${item.paymentMethod === m ? 'selected' : ''}>${m}</option>`).join('')}
+                        <select data-parsed-idx="${idx}" data-parsed-field="paymentMethod" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs">
+                            ${methods.map(m => `<option value="${escapeHTML(m)}" ${item.paymentMethod === m ? 'selected' : ''}>${escapeHTML(m)}</option>`).join('')}
                         </select>
                     </td>
                     <td class="py-2.5 px-2">
-                        <input type="number" value="${item.amount}" onchange="updateParsedItem(${idx}, 'amount', Number(this.value))" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs text-right font-bold">
+                        <input type="number" value="${Number(item.amount) || 0}" data-parsed-idx="${idx}" data-parsed-field="amount" class="w-full px-2 py-1 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs text-right font-bold">
                     </td>
+                    <td class="py-2.5 px-2 text-center">
+                        ${item.isDuplicate
+                            ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">중복 의심</span>'
+                            : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">신규</span>'}
+                    </td>
+                </tr>`).join('');
+        }
+
+        window.toggleAllParsed = function(checked) {
+            state.parsedItems.forEach(i => { i.checked = checked; });
+            renderUploadPreview();
+        };
+
+        window.clearParsedItems = function() {
+            state.parsedItems = [];
+            renderUploadPreview();
+        };
+
         window.saveBulkParsedItems = async function(skipDupCheck = false) {
             const selected = state.parsedItems.filter(i => i.checked && i.amount > 0);
             if (selected.length === 0) { showToast('등록할 항목을 선택해주세요.'); return; }
 
-            // 일괄 등록 시에도 중복 체크
             if (!skipDupCheck) {
                 const dupSelected = selected.filter(i => isDuplicateTx(i.date, i.amount, i.memo));
                 if (dupSelected.length > 0) {
@@ -2273,10 +2396,10 @@
                             state.parsedItems.forEach(i => {
                                 if (isDuplicateTx(i.date, i.amount, i.memo)) i.checked = false;
                             });
-                            saveBulkParsedItems(true);
+                            window.saveBulkParsedItems(true);
                         },
                         '무시하고 모두 저장',
-                        () => { saveBulkParsedItems(true); }
+                        () => { window.saveBulkParsedItems(true); }
                     );
                     return;
                 }
@@ -2316,7 +2439,7 @@
                 state.parsedItems = [];
                 renderUploadPreview();
                 showToast(`${selected.length}건이 가계부에 일괄 등록되었습니다!`);
-                switchTab('transactions');
+                window.switchTab('transactions');
             } catch (err) {
                 console.error(err);
                 showToast('일괄 등록 실패: ' + err.message);
@@ -2343,7 +2466,7 @@
                     renderDashboard();
                 }
                 showToast('월 목표 예산이 저장되었습니다.');
-                closeBudgetModal();
+                window.closeBudgetModal();
             } catch (err) {
                 showToast('예산 저장 실패: ' + err.message);
             }
@@ -2370,10 +2493,10 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = scope === 'month' ? `변준수가계부_${state.year}_${pad2(state.month)}.csv` : `변준수가계부_전체내역.csv`;
+            a.download = scope === 'month' ? `변준수_가계부_${state.year}-${pad2(state.month)}.csv` : `변준수_가계부_전체내역.csv`;
             a.click();
             URL.revokeObjectURL(url);
-            closeExportModal();
+            window.closeExportModal();
             showToast('CSV 파일이 다운로드되었습니다.');
         };
 
@@ -2381,7 +2504,7 @@
             state.isDarkMode = !state.isDarkMode;
             document.documentElement.classList.toggle('dark', state.isDarkMode);
             if (state.currentTab === 'stats') renderStats();
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         };
 
         function openConfirmModal(title, desc, onConfirm) {
@@ -2396,7 +2519,7 @@
         };
         window.executeConfirmAction = async function() {
             const fn = state.confirmAction;
-            closeConfirmModal();
+            window.closeConfirmModal();
             if (fn) await fn();
         };
 
@@ -2412,15 +2535,15 @@
             document.getElementById('dup-modal-list').innerHTML = items.map(item => `
                 <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
                     <div class="min-w-0">
-                        <p class="font-bold text-gray-900 dark:text-white truncate">${item.memo || item.category}</p>
-                        <p class="text-[11px] text-gray-400">${item.date} · ${item.paymentMethod || '기타'}</p>
+                        <p class="font-bold text-gray-900 dark:text-white truncate">${escapeHTML(item.memo || item.category)}</p>
+                        <p class="text-[11px] text-gray-400">${escapeHTML(item.date)} · ${escapeHTML(item.paymentMethod || '기타')}</p>
                     </div>
                     <span class="font-extrabold text-toss-red shrink-0">${formatKRW(item.amount)}</span>
                 </div>
             `).join('');
 
             document.getElementById('dup-modal').classList.remove('hidden');
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         window.closeDupModal = function() {
@@ -2431,13 +2554,13 @@
 
         window.handleDupPrimary = async function() {
             const fn = state.dupPrimaryAction;
-            closeDupModal();
+            window.closeDupModal();
             if (fn) await fn();
         };
 
         window.handleDupSecondary = async function() {
             const fn = state.dupSecondaryAction;
-            closeDupModal();
+            window.closeDupModal();
             if (fn) await fn();
         };
 
@@ -2445,7 +2568,6 @@
             const seen = new Map();
             const duplicates = [];
 
-            // 전체 거래 내역 중 [날짜 + 금액 + 가맹점]이 동일한 초과 항목 탐지
             state.transactions.forEach(t => {
                 const key = `${t.date}|${Number(t.amount)}|${String(t.memo || '').trim().toLowerCase()}`;
                 if (seen.has(key)) {
@@ -2482,7 +2604,7 @@
                 document.getElementById('input-custom-gemini-key').value = localStorage.getItem('sb_pro_custom_gemini_key') || '';
             } catch (_) {}
             document.getElementById('sync-modal').classList.remove('hidden');
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         };
         window.closeSyncModal = function() { document.getElementById('sync-modal').classList.add('hidden'); };
 
@@ -2498,7 +2620,7 @@
         window.generateNewSyncCode = function() {
             const newCode = `BUDGET-${Math.floor(1000 + Math.random() * 9000)}`;
             document.getElementById('input-switch-sync-code').value = newCode;
-            applyNewSyncCode();
+            window.applyNewSyncCode();
         };
 
         window.applyNewSyncCode = function() {
@@ -2517,7 +2639,7 @@
                 refreshPaymentSelects();
                 renderAll();
             }
-            closeSyncModal();
+            window.closeSyncModal();
             showToast(`동기화 코드 [${cleaned}]로 연결되었습니다!`);
         };
 
@@ -2576,7 +2698,7 @@
                     refreshPaymentSelects();
                     renderAll();
                 }
-                closeSyncModal();
+                window.closeSyncModal();
                 showToast('샘플 데이터가 추가되었습니다.');
             } catch (err) {
                 showToast('샘플 추가 실패: ' + err.message);
@@ -2598,7 +2720,7 @@
                     saveLocalCache();
                     refreshPaymentSelects();
                     renderAll();
-                    closeSyncModal();
+                    window.closeSyncModal();
                     showToast('모든 데이터가 초기화되었습니다.');
                 } catch (err) {
                     showToast('초기화 실패: ' + err.message);
@@ -2606,10 +2728,85 @@
             });
         };
 
+        // ==================== 안전한 이벤트 위임 (문법 오류 원천 차단) ====================
+        function bindDelegatedEvents() {
+            document.addEventListener('click', (e) => {
+                // 1. 거래 내역 체크박스 클릭
+                const txCheck = e.target.closest('[data-tx-check]');
+                if (txCheck) {
+                    e.stopPropagation();
+                    toggleSelectTx(txCheck.dataset.txCheck);
+                    return;
+                }
+
+                // 2. 거래 내역 행 클릭 (선택 모드면 체크 토글, 일반 모드면 수정 모달)
+                const txRow = e.target.closest('[data-tx-row]');
+                if (txRow) {
+                    const txId = txRow.dataset.txRow;
+                    if (state.currentTab === 'transactions' && state.selectMode) {
+                        toggleSelectTx(txId);
+                    } else {
+                        window.openTransactionModal(txId);
+                    }
+                    return;
+                }
+
+                // 3. 카드 설정 수정 버튼 클릭
+                const cardEdit = e.target.closest('[data-card-edit]');
+                if (cardEdit) {
+                    e.stopPropagation();
+                    window.openCardModal(cardEdit.dataset.cardEdit);
+                    return;
+                }
+
+                // 4. 카드 정산 상세 보기 클릭
+                const cardDetail = e.target.closest('[data-card-detail]');
+                if (cardDetail) {
+                    openCardDetail(cardDetail.dataset.cardDetail, cardDetail.dataset.cardMode || 'current');
+                    return;
+                }
+
+                // 5. 카드 색상 선택
+                const cardColor = e.target.closest('[data-card-color]');
+                if (cardColor) {
+                    state.selectedCardColor = cardColor.dataset.cardColor;
+                    renderCardColorPicker();
+                    return;
+                }
+
+                // 6. 지출 통계 카테고리 토글 클릭
+                const statCatBtn = e.target.closest('[data-stat-cat]');
+                if (statCatBtn) {
+                    const cat = statCatBtn.dataset.statCat;
+                    if (state.expandedStatCategories.has(cat)) state.expandedStatCategories.delete(cat);
+                    else state.expandedStatCategories.add(cat);
+                    renderStats();
+                    return;
+                }
+            });
+
+            // 스마트 업로드 검토 테이블 입력 변경 위임
+            document.getElementById('parsed-table-body').addEventListener('change', (e) => {
+                const target = e.target.closest('[data-parsed-idx]');
+                if (!target) return;
+                const idx = Number(target.dataset.parsedIdx);
+                const field = target.dataset.parsedField;
+                if (!state.parsedItems[idx]) return;
+
+                if (field === 'checked') {
+                    state.parsedItems[idx].checked = target.checked;
+                } else if (field === 'amount') {
+                    state.parsedItems[idx].amount = Number(target.value) || 0;
+                } else {
+                    state.parsedItems[idx][field] = target.value;
+                }
+            });
+        }
+
         // ==================== 초기 부트스트랩 ====================
         function initStaticSelects() {
             const allCats = [...new Set([...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES])];
-            document.getElementById('filter-category').innerHTML = '<option value="all">전체 카테고리</option>' + allCats.map(c => `<option value="${c}">${c}</option>`).join('');
+            document.getElementById('filter-category').innerHTML = '<option value="all">전체 카테고리</option>' + allCats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
 
             const payDaySel = document.getElementById('card-payment-day');
             payDaySel.innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">매월 ${i + 1}일</option>`).join('');
@@ -2619,7 +2816,8 @@
             initSyncCode();
             initStaticSelects();
             refreshPaymentSelects();
-            switchTab('dashboard');
+            bindDelegatedEvents();
+            window.switchTab('dashboard');
             initFirebase();
         });
     </script>
