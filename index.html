@@ -968,6 +968,56 @@
             <input type="number" id="card-end-day" min="1" max="31" value="31" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-sm font-bold">
           </div>
         </div>
+        <!-- 1회성 과도기 예외 정산기간 설정 (결제일 변경 시 사용) -->
+        <div class="rounded-2xl border border-amber-200/80 dark:border-amber-800/50 bg-amber-50/60 dark:bg-amber-900/15 p-3.5 space-y-3">
+          <label class="flex items-start gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="card-override-enabled" class="w-4 h-4 mt-0.5 rounded accent-amber-600 cursor-pointer">
+            <div>
+              <span class="text-xs font-extrabold text-amber-800 dark:text-amber-300 block">1회성 과도기 예외 정산기간 적용</span>
+              <span class="text-[11px] text-amber-700/80 dark:text-amber-300/75 block mt-0.5">결제일 변경 직후 1회만 별도 결제일·이용기간을 적용하고, 이후 자동 복귀합니다.</span>
+            </div>
+          </label>
+          <div id="card-override-box" class="hidden space-y-2.5 pt-2 border-t border-amber-200/70 dark:border-amber-800/40">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 dark:text-gray-300 mb-1">예외 결제일 (예: 20270113)</label>
+              <div class="relative flex items-center">
+                <input type="text" inputmode="numeric" id="card-override-pay-date" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" class="date-auto-input w-full pl-3 pr-9 py-2 rounded-xl bg-white dark:bg-gray-900 border border-amber-200 dark:border-amber-800/60 text-xs font-bold font-mono outline-none focus:ring-2 focus:ring-amber-500">
+                <input type="date" id="card-ov-pay-picker" tabindex="-1" aria-hidden="true" class="sr-only">
+                <button type="button" data-action="open-native-picker" data-picker="card-ov-pay-picker" data-source="card-override-pay-date" class="absolute right-1.5 p-1 rounded-lg text-gray-400 hover:text-amber-600 transition-colors" title="달력에서 선택">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 dark:text-gray-300 mb-1">정산 시작일 (예: 20261109)</label>
+                <div class="relative flex items-center">
+                  <input type="text" inputmode="numeric" id="card-override-start-date" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" class="date-auto-input w-full pl-3 pr-8 py-2 rounded-xl bg-white dark:bg-gray-900 border border-amber-200 dark:border-amber-800/60 text-xs font-bold font-mono outline-none focus:ring-2 focus:ring-amber-500">
+                  <input type="date" id="card-ov-start-picker" tabindex="-1" aria-hidden="true" class="sr-only">
+                  <button type="button" data-action="open-native-picker" data-picker="card-ov-start-picker" data-source="card-override-start-date" class="absolute right-1 p-1 rounded-lg text-gray-400 hover:text-amber-600 transition-colors" title="달력에서 선택">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 dark:text-gray-300 mb-1">정산 종료일 (예: 20261231)</label>
+                <div class="relative flex items-center">
+                  <input type="text" inputmode="numeric" id="card-override-end-date" maxlength="10" autocomplete="off" placeholder="YYYY-MM-DD" class="date-auto-input w-full pl-3 pr-8 py-2 rounded-xl bg-white dark:bg-gray-900 border border-amber-200 dark:border-amber-800/60 text-xs font-bold font-mono outline-none focus:ring-2 focus:ring-amber-500">
+                  <input type="date" id="card-ov-end-picker" tabindex="-1" aria-hidden="true" class="sr-only">
+                  <button type="button" data-action="open-native-picker" data-picker="card-ov-end-picker" data-source="card-override-end-date" class="absolute right-1 p-1 rounded-lg text-gray-400 hover:text-amber-600 transition-colors" title="달력에서 선택">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-600 dark:text-gray-300 mb-1">미입력 · 할인 보정액 (선택, 원)</label>
+              <input type="text" inputmode="numeric" id="card-override-extra" placeholder="0 (미입력분 + / 청구할인 - 입력 가능)" class="signed-amount-input w-full px-3 py-2 rounded-xl bg-white dark:bg-gray-900 border border-amber-200 dark:border-amber-800/60 text-xs font-extrabold text-right outline-none focus:ring-2 focus:ring-amber-500">
+              <p class="text-[10px] text-amber-700/80 dark:text-amber-300/75 mt-1">11월 내역을 별도 입력하셨다면 0원(빈칸)으로 두세요. 예외 결제일이 지나면 자동 해제됩니다.</p>
+            </div>
+          </div>
+        </div>
+
         <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-900/20 cursor-pointer">
           <input type="checkbox" id="card-auto-settle" class="w-4 h-4 rounded accent-toss-blue">
           <span class="text-xs font-bold text-gray-700 dark:text-gray-200">결제일 도래 시 연결 계좌에서 대금 자동 출금 반영</span>
@@ -1970,27 +2020,54 @@
       return expanded;
     }
 
+    function isCardOverrideActive(card, refToday = null) {
+      if (!card || !card.overrideEnabled) return false;
+      const pStr = parseValidDateInput(card.overridePayDate);
+      const sStr = parseValidDateInput(card.overrideStartDate);
+      const eStr = parseValidDateInput(card.overrideEndDate);
+      if (!pStr || !sStr || !eStr || sStr > eStr) return false;
+      const t = refToday ? new Date(refToday.getTime()) : new Date();
+      t.setHours(0, 0, 0, 0);
+      const [py, pm, pd] = pStr.split('-').map(Number);
+      const ovPayDate = new Date(py, pm - 1, pd);
+      return ovPayDate >= t;
+    }
+
     function calculateCardBilling(card) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const payDay = Number(card.paymentDay) || 14;
+      const isOverrideActive = isCardOverrideActive(card, today);
 
-      let curPayDate = buildDate(today.getFullYear(), today.getMonth(), payDay);
-      if (curPayDate < today) {
-        curPayDate = buildDate(today.getFullYear(), today.getMonth() + 1, payDay);
+      let curPayDate, nextPayDate, curCycle, nextCycle;
+      if (isOverrideActive) {
+        const [py, pm, pd] = parseValidDateInput(card.overridePayDate).split('-').map(Number);
+        curPayDate = new Date(py, pm - 1, pd);
+        nextPayDate = buildDate(curPayDate.getFullYear(), curPayDate.getMonth() + 1, payDay);
+        curCycle = {
+          startStr: parseValidDateInput(card.overrideStartDate),
+          endStr: parseValidDateInput(card.overrideEndDate)
+        };
+        nextCycle = getBillingCycleForPaymentDate(card, nextPayDate.getFullYear(), nextPayDate.getMonth());
+      } else {
+        curPayDate = buildDate(today.getFullYear(), today.getMonth(), payDay);
+        if (curPayDate < today) {
+          curPayDate = buildDate(today.getFullYear(), today.getMonth() + 1, payDay);
+        }
+        nextPayDate = buildDate(curPayDate.getFullYear(), curPayDate.getMonth() + 1, payDay);
+        curCycle = getBillingCycleForPaymentDate(card, curPayDate.getFullYear(), curPayDate.getMonth());
+        nextCycle = getBillingCycleForPaymentDate(card, nextPayDate.getFullYear(), nextPayDate.getMonth());
       }
-      const nextPayDate = buildDate(curPayDate.getFullYear(), curPayDate.getMonth() + 1, payDay);
-      const curBillingMonth = `${curPayDate.getFullYear()}-${pad2(curPayDate.getMonth() + 1)}`;
 
-      const curCycle = getBillingCycleForPaymentDate(card, curPayDate.getFullYear(), curPayDate.getMonth());
-      const nextCycle = getBillingCycleForPaymentDate(card, nextPayDate.getFullYear(), nextPayDate.getMonth());
+      const curBillingMonth = `${curPayDate.getFullYear()}-${pad2(curPayDate.getMonth() + 1)}`;
 
       const allCardTx = getExpandedCardExpenses(card.name);
       const curTx = allCardTx.filter(t => t.date >= curCycle.startStr && t.date <= curCycle.endStr);
-      const nextTx = allCardTx.filter(t => t.date >= nextCycle.startStr && t.date <= nextCycle.endStr);
+      const nextTx = allCardTx.filter(t => t.date >= nextCycle.startStr && t.date <= nextCycle.endStr && (!isOverrideActive || t.date > curCycle.endStr));
       const futureTx = allCardTx.filter(t => t.date > nextCycle.endStr).sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 
-      const curTotal = curTx.reduce((s, t) => s + Number(t.amount || 0), 0);
+      const curExtra = isOverrideActive ? (Number(card.overrideExtraAmount) || 0) : 0;
+      const curTotal = Math.max(0, curTx.reduce((s, t) => s + Number(t.amount || 0), 0) + curExtra);
       const nextTotal = nextTx.reduce((s, t) => s + Number(t.amount || 0), 0);
       const futureTotal = futureTx.reduce((s, t) => s + Number(t.amount || 0), 0);
       const dDay = Math.ceil((curPayDate - today) / (1000 * 60 * 60 * 24));
@@ -2006,10 +2083,12 @@
         curTx,
         nextTx,
         futureTx,
+        curExtra,
         curTotal,
         nextTotal,
         futureTotal,
-        settled
+        settled,
+        isOverrideActive
       };
     }
 
@@ -3183,7 +3262,14 @@
         const st = dayStats[ds] || { inc: 0, exp: 0, items: [] };
         const isSelected = state.selectedCalendarDate === ds;
         const isToday = ds === today;
-        const hasCardPay = state.cards.some(c => Math.min(Number(c.paymentDay) || 1, lastDay) === d);
+        const hasCardPay = state.cards.some(c => {
+          if (isCardOverrideActive(c)) {
+            const ovPay = parseValidDateInput(c.overridePayDate);
+            if (ds === ovPay) return true;
+            if (ds >= today && ds < ovPay) return false;
+          }
+          return Math.min(Number(c.paymentDay) || 1, lastDay) === d;
+        });
         const hasBillPay = state.bills.some(b => Math.min(Number(b.billingDay) || 1, lastDay) === d);
         const isNoSpend = ds <= today && st.exp === 0;
 
@@ -3218,7 +3304,14 @@
       const selDayNum = Number(selDate.split('-')[2]) || 1;
       const selDowName = weekdays[new Date(y, m - 1, selDayNum).getDay()];
       const selStat = dayStats[selDate] || { inc: 0, exp: 0, items: [] };
-      const dueCards = state.cards.filter(c => Math.min(Number(c.paymentDay) || 1, lastDay) === selDayNum);
+      const dueCards = state.cards.filter(c => {
+        if (isCardOverrideActive(c)) {
+          const ovPay = parseValidDateInput(c.overridePayDate);
+          if (selDate === ovPay) return true;
+          if (selDate >= today && selDate < ovPay) return false;
+        }
+        return Math.min(Number(c.paymentDay) || 1, lastDay) === selDayNum;
+      });
       const dueBills = state.bills.filter(b => Math.min(Number(b.billingDay) || 1, lastDay) === selDayNum);
 
       calContainer.innerHTML = `
@@ -3689,12 +3782,15 @@
 
             <div class="p-5 space-y-3 flex-1">
               <div data-action="open-card-detail" data-id="${safeCardId}" data-mode="current" class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-900/20 hover:bg-blue-100/70 cursor-pointer transition-colors">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-toss-blue">이번 결제일 청구 (${b.curPayDateStr})</span>
-                  <span class="text-[11px] text-gray-500">${b.curTx.length}건 ›</span>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-bold text-toss-blue">이번 결제일 청구 (${b.curPayDateStr})</span>
+                    ${b.isOverrideActive ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300">과도기 예외</span>` : ''}
+                  </div>
+                  <span class="text-[11px] text-gray-500 shrink-0">${b.curTx.length}건 ›</span>
                 </div>
                 <p class="text-xl font-extrabold text-gray-900 dark:text-white mt-1">${formatKRW(b.curTotal)}</p>
-                <p class="text-[11px] text-gray-500 mt-1">정산기간: ${b.curCycle.startStr} ~ ${b.curCycle.endStr}</p>
+                <p class="text-[11px] text-gray-500 mt-1">정산기간: ${b.curCycle.startStr} ~ ${b.curCycle.endStr}${b.curExtra !== 0 ? ` · 보정 ${b.curExtra > 0 ? '+' : ''}${formatKRW(b.curExtra)}` : ''}</p>
               </div>
 
               ${linkedAsset && b.curTotal > 0 ? `
@@ -4326,6 +4422,12 @@
       state.editingCardId = cardId;
       refreshAllSelects();
       const delBtn = document.getElementById('btn-card-delete');
+      const ovChk = document.getElementById('card-override-enabled');
+      const ovPay = document.getElementById('card-override-pay-date');
+      const ovStart = document.getElementById('card-override-start-date');
+      const ovEnd = document.getElementById('card-override-end-date');
+      const ovExtra = document.getElementById('card-override-extra');
+
       if (cardId) {
         const c = state.cards.find(x => x.id === cardId);
         if (!c) return;
@@ -4338,6 +4440,14 @@
         document.getElementById('card-start-day').value = c.startDay || 1;
         document.getElementById('card-end-day').value = c.endDay || 31;
         document.getElementById('card-auto-settle').checked = !!c.autoSettle;
+
+        const hasActiveOv = isCardOverrideActive(c);
+        ovChk.checked = hasActiveOv;
+        ovPay.value = c.overridePayDate || '';
+        ovStart.value = c.overrideStartDate || '';
+        ovEnd.value = c.overrideEndDate || '';
+        const extNum = Number(c.overrideExtraAmount) || 0;
+        ovExtra.value = extNum !== 0 ? (extNum < 0 ? '-' : '') + Math.abs(extNum).toLocaleString('ko-KR') : '';
         delBtn.classList.remove('hidden');
       } else {
         document.getElementById('card-modal-title').textContent = '신용카드 등록';
@@ -4349,16 +4459,48 @@
         document.getElementById('card-start-day').value = 1;
         document.getElementById('card-end-day').value = 31;
         document.getElementById('card-auto-settle').checked = true;
+        ovChk.checked = false;
+        ovPay.value = '';
+        ovStart.value = '';
+        ovEnd.value = '';
+        ovExtra.value = '';
         delBtn.classList.add('hidden');
       }
       renderColorPicker('card-color-picker', state.selectedCardColor, 'pick-card-color');
       document.getElementById('card-custom-cycle-box').classList.toggle('hidden', document.getElementById('card-cycle-type').value !== 'custom');
+      document.getElementById('card-override-box').classList.toggle('hidden', !ovChk.checked);
       document.getElementById('card-modal').classList.remove('hidden');
+      safeIcons();
     }
 
     async function saveCard() {
       const name = document.getElementById('card-name').value.trim();
       if (!name) { showToast('카드 이름을 입력해주세요.'); return; }
+
+      const overrideEnabled = document.getElementById('card-override-enabled').checked;
+      let overridePayDate = '';
+      let overrideStartDate = '';
+      let overrideEndDate = '';
+      let overrideExtraAmount = 0;
+
+      if (overrideEnabled) {
+        overridePayDate = parseValidDateInput(document.getElementById('card-override-pay-date').value) || '';
+        overrideStartDate = parseValidDateInput(document.getElementById('card-override-start-date').value) || '';
+        overrideEndDate = parseValidDateInput(document.getElementById('card-override-end-date').value) || '';
+        if (!overridePayDate || !overrideStartDate || !overrideEndDate) {
+          showToast('과도기 예외 결제일 · 정산 시작일 · 종료일을 모두 올바르게 입력해주세요.');
+          return;
+        }
+        if (overrideStartDate > overrideEndDate) {
+          showToast('정산 시작일은 종료일보다 늦을 수 없습니다.');
+          return;
+        }
+        const rawExtra = document.getElementById('card-override-extra').value.trim();
+        const isNeg = rawExtra.startsWith('-');
+        const absExtra = Number(rawExtra.replace(/[^0-9]/g, '')) || 0;
+        overrideExtraAmount = isNeg ? -absExtra : absExtra;
+      }
+
       const payload = {
         name,
         color: state.selectedCardColor,
@@ -4368,6 +4510,11 @@
         startDay: Number(document.getElementById('card-start-day').value) || 1,
         endDay: Number(document.getElementById('card-end-day').value) || 31,
         autoSettle: document.getElementById('card-auto-settle').checked,
+        overrideEnabled,
+        overridePayDate,
+        overrideStartDate,
+        overrideEndDate,
+        overrideExtraAmount,
         updatedAt: Date.now()
       };
       try {
@@ -4418,7 +4565,17 @@
         ? `${b.nextPayDateStr} 이후 청구 예정 할부 내역`
         : `정산기간: ${cycle.startStr} ~ ${cycle.endStr} · 결제일 ${isCur ? b.curPayDateStr : b.nextPayDateStr}`;
       document.getElementById('card-detail-total').textContent = formatKRW(isCur ? b.curTotal : (isFuture ? b.futureTotal : b.nextTotal));
-      document.getElementById('card-detail-list').innerHTML = list.length === 0
+      const extraRowHTML = (isCur && b.isOverrideActive && b.curExtra !== 0)
+        ? `<div class="py-3 flex items-center justify-between bg-amber-50/60 dark:bg-amber-900/15 -mx-2 px-2 rounded-xl">
+            <div>
+              <p class="text-sm font-bold text-amber-800 dark:text-amber-300">과도기 미입력 · 할인 보정액</p>
+              <span class="text-[11px] text-amber-700/80 dark:text-amber-300/75">1회성 예외 정산 보정</span>
+            </div>
+            <span class="text-sm font-extrabold ${b.curExtra > 0 ? 'text-amber-700 dark:text-amber-300' : 'text-toss-blue'}">${b.curExtra > 0 ? '+' : ''}${formatKRW(b.curExtra)}</span>
+          </div>`
+        : '';
+
+      document.getElementById('card-detail-list').innerHTML = (list.length === 0 && !extraRowHTML)
         ? `<div class="py-10 text-center text-xs text-gray-400">해당 정산 기간에 결제된 내역이 없습니다.</div>`
         : list.map(t => `
           <div class="py-3 flex items-center justify-between">
@@ -4430,7 +4587,7 @@
               </div>
             </div>
             <span class="text-sm font-extrabold text-gray-900 dark:text-white">${formatKRW(t.amount)}</span>
-          </div>`).join('');
+          </div>`).join('') + extraRowHTML;
       document.getElementById('card-detail-modal').classList.remove('hidden');
     }
 
@@ -5006,6 +5163,12 @@
           const num = e.target.value.replace(/[^0-9]/g, '');
           e.target.value = num ? Number(num).toLocaleString('ko-KR') : '';
         }
+        if (e.target.classList.contains('signed-amount-input')) {
+          const raw = e.target.value.trim();
+          const isNeg = raw.startsWith('-');
+          const num = raw.replace(/[^0-9]/g, '');
+          e.target.value = num ? `${isNeg ? '-' : ''}${Number(num).toLocaleString('ko-KR')}` : (isNeg ? '-' : '');
+        }
         if (e.target.classList.contains('date-auto-input')) {
           const formatted = applyAutoHyphenMask(e.target, false);
           if (e.target.id === 'tx-date') updateInstallmentUI();
@@ -5048,9 +5211,19 @@
         else if (id === 'nw-month-picker' && e.target.value) {
           document.getElementById('nw-input-month').value = e.target.value;
         }
+        else if (id === 'card-ov-pay-picker' && e.target.value) {
+          document.getElementById('card-override-pay-date').value = e.target.value;
+        }
+        else if (id === 'card-ov-start-picker' && e.target.value) {
+          document.getElementById('card-override-start-date').value = e.target.value;
+        }
+        else if (id === 'card-ov-end-picker' && e.target.value) {
+          document.getElementById('card-override-end-date').value = e.target.value;
+        }
         else if (['filter-type', 'filter-category', 'filter-payment'].includes(id)) renderTransactions();
         else if (['tx-payment', 'tx-installment-months', 'tx-installment-split', 'tx-date'].includes(id)) updateInstallmentUI();
         else if (id === 'card-cycle-type') document.getElementById('card-custom-cycle-box').classList.toggle('hidden', e.target.value !== 'custom');
+        else if (id === 'card-override-enabled') document.getElementById('card-override-box').classList.toggle('hidden', !e.target.checked);
         else if (id === 'toggle-bills-auto') saveBillsAutoConfig(e.target.checked);
         else if (id === 'excel-file-input' && e.target.files?.[0]) { handleExcelFile(e.target.files[0]); e.target.value = ''; }
         else if (id === 'ai-image-input' && e.target.files?.length) { handleImageFiles(Array.from(e.target.files)); e.target.value = ''; }
