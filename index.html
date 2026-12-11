@@ -2422,7 +2422,7 @@
         async function callGeminiOCR(base64Data, mimeType) {
             let apiKey = "";
             try { apiKey = (localStorage.getItem('sb_pro_custom_gemini_key') || '').trim(); } catch (_) {}
-            const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+            const models = ['gemini-3.5-flash-lite'];
             const prompt = `한국 카드 앱 스크린샷 또는 영수증에서 모든 지출 내역을 JSON 배열로 추출하세요. 필드: date(YYYY-MM-DD), memo(가맹점명), amount(양의 정수), category([${EXPENSE_CATEGORIES.join(', ')}] 중 선택).`;
 
             for (const model of models) {
